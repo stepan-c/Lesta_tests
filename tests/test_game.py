@@ -164,18 +164,17 @@ class TestDungeon:
         assert room.id == "test_room"
         assert room.name == "Тестовая комната"
 
-    def test_dungeon_has_enemy(self, simple_dungeon):
+    def test_dungeon_has_enemy(self, simple_dungeon, sample_enemy):
         """Тест проверки наличия врага"""
         # В тестовой комнате нет врага
         assert simple_dungeon.has_enemy_in_current_room() == False
 
         # Добавляем врага в комнату
-        enemy = Enemy("test", "Test Enemy", 50, 10, 5, "Test")
         simple_dungeon.rooms["test_room"].has_enemy = True
-        simple_dungeon.rooms["test_room"].enemy = enemy
+        simple_dungeon.rooms["test_room"].enemy = sample_enemy
         assert simple_dungeon.has_enemy_in_current_room() == True
 
-    def test_dungeon_has_treasure(self, simple_dungeon):
+    def test_dungeon_has_treasure(self, simple_dungeon, sample_weapon):
         """Тест проверки наличия сокровища"""
         # В тестовой комнате нет сокровища
         assert simple_dungeon.has_treasure_in_current_room() == False
@@ -185,18 +184,18 @@ class TestDungeon:
         simple_dungeon.rooms["test_room"].treasure = {
             'type': 'weapon',
             'name': 'Test Sword',
-            'item': Weapon("test", "Test Sword", 10, "Test")
+            'item': sample_weapon
         }
         assert simple_dungeon.has_treasure_in_current_room() == True
 
-    def test_dungeon_take_treasure(self, simple_dungeon):
+    def test_dungeon_take_treasure(self, simple_dungeon, sample_weapon):
         """Тест взятия сокровища"""
         # Добавляем сокровище
         simple_dungeon.rooms["test_room"].has_treasure = True
         simple_dungeon.rooms["test_room"].treasure = {
             'type': 'weapon',
             'name': 'Test Sword',
-            'item': Weapon("test", "Test Sword", 10, "Test")
+            'item': sample_weapon
         }
 
         treasure = simple_dungeon.take_treasure()
@@ -204,6 +203,7 @@ class TestDungeon:
         assert treasure['type'] == 'weapon'
         assert treasure['name'] == 'Test Sword'
         assert simple_dungeon.has_treasure_in_current_room() == False
+
 
 class TestCombatSystem:
     """Тесты для системы боя"""
@@ -249,6 +249,7 @@ class TestGameController:
 
     def test_controller_creation(self, simple_dungeon, sample_player):
         """Тест создания контроллера"""
+        from game.controller import GameController
         controller = GameController(simple_dungeon, sample_player)
         assert controller.dungeon == simple_dungeon
         assert controller.player == sample_player
@@ -257,12 +258,14 @@ class TestGameController:
 
     def test_controller_look_around(self, simple_dungeon, sample_player):
         """Тест команды осмотреться"""
+        from game.controller import GameController
         controller = GameController(simple_dungeon, sample_player)
         result = controller.process_command("осмотреться")
         assert "тестовая комната" in result.lower()
 
     def test_controller_status(self, simple_dungeon, sample_player):
         """Тест команды статус"""
+        from game.controller import GameController
         controller = GameController(simple_dungeon, sample_player)
         result = controller.process_command("статус")
         assert "игрок" in result.lower()
@@ -270,6 +273,7 @@ class TestGameController:
 
     def test_controller_help(self, simple_dungeon, sample_player):
         """Тест команды помощь"""
+        from game.controller import GameController
         controller = GameController(simple_dungeon, sample_player)
         result = controller.process_command("помощь")
         assert "команды" in result.lower()
@@ -277,6 +281,8 @@ class TestGameController:
 
     def test_controller_move_valid(self, simple_dungeon, sample_player):
         """Тест валидного перемещения через контроллер"""
+        from game.controller import GameController
+
         # Добавляем вторую комнату
         room2 = Room(
             id="room2",
@@ -295,18 +301,21 @@ class TestGameController:
 
     def test_controller_move_invalid(self, simple_dungeon, sample_player):
         """Тест невалидного перемещения через контроллер"""
+        from game.controller import GameController
         controller = GameController(simple_dungeon, sample_player)
         result = controller.process_command("идти север")
         assert "нельзя" in result.lower() or "неверное" in result.lower()
 
     def test_controller_unknown_command(self, simple_dungeon, sample_player):
         """Тест неизвестной команды"""
+        from game.controller import GameController
         controller = GameController(simple_dungeon, sample_player)
         result = controller.process_command("неизвестная команда")
         assert "неизвестная" in result.lower()
 
     def test_controller_exit(self, simple_dungeon, sample_player):
         """Тест выхода из игры"""
+        from game.controller import GameController
         controller = GameController(simple_dungeon, sample_player)
         result = controller.process_command("выход")
         assert controller.game_over == True

@@ -1,7 +1,3 @@
-"""
-Дополнительные тесты для системы боя
-"""
-
 import pytest
 import sys
 import os
