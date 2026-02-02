@@ -1,0 +1,28 @@
+{
+  "enemies": [
+    {
+      "id": "goblin",
+      "name": "Гоблин",
+      "health": 30,
+      "attack": 8,
+      "defense": 2,
+      "description": "Маленькое зеленое существо с острыми зубами."
+    },
+    {
+      "id": "orc",
+      "name": "Орк",
+      "health": 60,
+      "attack": 15,
+      "defense": 5,
+      "description": "Большое свирепое существо с тяжелой палицей."
+    },
+    {
+      "id": "troll",
+      "name": "Тролль",
+      "health": 100,
+      "attack": 20,
+      "defense": 10,
+      "description": "Огромное регенерирующее чудовище."
+    }
+  ]
+}

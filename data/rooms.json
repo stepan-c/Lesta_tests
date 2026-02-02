@@ -1,0 +1,60 @@
+{
+  "rooms": [
+    {
+      "id": "entrance",
+      "name": "Вход в подземелье",
+      "description": "Вы стоите у входа в мрачное подземелье. Сырость и плесень покрывают стены.",
+      "directions": {
+        "east": "corridor1",
+        "south": "treasure_room"
+      },
+      "has_enemy": false,
+      "has_treasure": false
+    },
+    {
+      "id": "corridor1",
+      "name": "Длинный коридор",
+      "description": "Длинный темный коридор. Факелы едва освещают путь.",
+      "directions": {
+        "west": "entrance",
+        "east": "guard_room"
+      },
+      "has_enemy": true,
+      "enemy_id": "goblin",
+      "has_treasure": false
+    },
+    {
+      "id": "guard_room",
+      "name": "Караульная",
+      "description": "Комната охраны. На столе остатки трапезы.",
+      "directions": {
+        "west": "corridor1",
+        "south": "boss_room"
+      },
+      "has_enemy": true,
+      "enemy_id": "orc",
+      "has_treasure": true
+    },
+    {
+      "id": "treasure_room",
+      "name": "Комната с сокровищами",
+      "description": "Комната полная золота и драгоценностей!",
+      "directions": {
+        "north": "entrance"
+      },
+      "has_enemy": false,
+      "has_treasure": true
+    },
+    {
+      "id": "boss_room",
+      "name": "Тронный зал",
+      "description": "Огромный зал с троном из костей. Здесь обитает босс подземелья!",
+      "directions": {
+        "north": "guard_room"
+      },
+      "has_enemy": true,
+      "enemy_id": "troll",
+      "has_treasure": true
+    }
+  ]
+}

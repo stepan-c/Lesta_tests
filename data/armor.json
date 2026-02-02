@@ -1,0 +1,22 @@
+{
+  "armor": [
+    {
+      "id": "leather_armor",
+      "name": "Кожаная броня",
+      "defense": 5,
+      "description": "Легкая кожаная броня."
+    },
+    {
+      "id": "chainmail",
+      "name": "Кольчуга",
+      "defense": 10,
+      "description": "Тяжелая металлическая кольчуга."
+    },
+    {
+      "id": "plate_armor",
+      "name": "Латные доспехи",
+      "defense": 15,
+      "description": "Полный комплект латных доспехов."
+    }
+  ]
+}
