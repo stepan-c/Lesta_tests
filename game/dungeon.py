@@ -1,18 +1,14 @@
 import json
 from typing import Dict, List, Optional, Tuple
 from dataclasses import dataclass
-from .items import ItemLoader
+from game.items import ItemLoader
+from game.characters import Character
 
 
 @dataclass
-class Enemy:
+class Enemy(Character):
     """Класс противника"""
-    id: str
-    name: str
-    health: int
-    attack: int
-    defense: int
-    description: str
+    id: str = ""
 
     @classmethod
     def from_dict(cls, data: dict) -> 'Enemy':
@@ -24,16 +20,6 @@ class Enemy:
             defense=data['defense'],
             description=data['description']
         )
-
-    def take_damage(self, damage: int) -> int:
-        """Получить урон"""
-        actual_damage = max(1, damage - self.defense)
-        self.health = max(0, self.health - actual_damage)
-        return actual_damage
-
-    def is_alive(self) -> bool:
-        """Проверить, жив ли противник"""
-        return self.health > 0
 
 
 @dataclass
@@ -124,7 +110,7 @@ class Dungeon:
         weapon_list = list(weapons.values())
         armor_list = list(armor.values())
 
-        treasure_rooms = [r for r in self.rooms.values() if r.has_treasure]
+        treasure_rooms = [room for room in self.rooms.values() if room.has_treasure]
 
         for i, room in enumerate(treasure_rooms):
             if i < len(weapon_list):

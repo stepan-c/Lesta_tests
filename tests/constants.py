@@ -1,0 +1,15 @@
+PLAYER_NAME = "Тестовый игрок"
+PLAYER_HEALTH = 100
+PLAYER_ATTACK = 10
+PLAYER_DEFENSE = 5
+
+ENEMY_NAME = "Тестовый враг"
+ENEMY_HEALTH = 50
+ENEMY_ATTACK = 8
+ENEMY_DEFENSE = 3
+
+WEAPON_NAME = "Тестовый меч"
+WEAPON_DAMAGE = 10
+
+ARMOR_NAME = "Тестовая броня"
+ARMOR_DEFENSE = 5

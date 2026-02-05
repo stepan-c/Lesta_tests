@@ -7,49 +7,33 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # Импортируем все необходимые классы
 from game.dungeon import Dungeon, Enemy, Room
+from game.items import Armor, Weapon
 from game.player import Player
-from game.items import Weapon, Armor
-from game.combat import CombatSystem
-from game.controller import GameController
-
-
-@pytest.fixture
-def EnemyClass():
-    """Фикстура для класса Enemy"""
-    from game.dungeon import Enemy
-    return Enemy
-
-
-@pytest.fixture
-def WeaponClass():
-    """Фикстура для класса Weapon"""
-    from game.items import Weapon
-    return Weapon
-
-
-@pytest.fixture
-def ArmorClass():
-    """Фикстура для класса Armor"""
-    from game.items import Armor
-    return Armor
-
-
-@pytest.fixture
-def GameControllerClass():
-    """Фикстура для класса GameController"""
-    from game.controller import GameController
-    return GameController
+from tests.constants import (
+    ARMOR_DEFENSE,
+    ARMOR_NAME,
+    ENEMY_ATTACK,
+    ENEMY_DEFENSE,
+    ENEMY_HEALTH,
+    ENEMY_NAME,
+    PLAYER_ATTACK,
+    PLAYER_DEFENSE,
+    PLAYER_HEALTH,
+    PLAYER_NAME,
+    WEAPON_DAMAGE,
+    WEAPON_NAME,
+)
 
 
 @pytest.fixture
 def sample_player():
     """Фикстура тестового игрока"""
     return Player(
-        name="Тестовый игрок",
-        health=100,
-        max_health=100,
-        attack=10,
-        defense=5
+        name=PLAYER_NAME,
+        health=PLAYER_HEALTH,
+        max_health=PLAYER_HEALTH,
+        attack=PLAYER_ATTACK,
+        defense=PLAYER_DEFENSE
     )
 
 
@@ -58,10 +42,10 @@ def sample_enemy():
     """Фикстура тестового врага"""
     return Enemy(
         id="test_enemy",
-        name="Тестовый враг",
-        health=50,
-        attack=8,
-        defense=3,
+        name=ENEMY_NAME,
+        health=ENEMY_HEALTH,
+        attack=ENEMY_ATTACK,
+        defense=ENEMY_DEFENSE,
         description="Тестовый враг"
     )
 
@@ -71,8 +55,8 @@ def sample_weapon():
     """Фикстура тестового оружия"""
     return Weapon(
         id="test_sword",
-        name="Тестовый меч",
-        damage=10,
+        name=WEAPON_NAME,
+        damage=WEAPON_DAMAGE,
         description="Тестовое оружие"
     )
 
@@ -82,8 +66,8 @@ def sample_armor():
     """Фикстура тестовой брони"""
     return Armor(
         id="test_armor",
-        name="Тестовая броня",
-        defense=5,
+        name=ARMOR_NAME,
+        defense=ARMOR_DEFENSE,
         description="Тестовая броня"
     )
 
@@ -95,7 +79,7 @@ def sample_room():
         id="test_room",
         name="Тестовая комната",
         description="Тестовая комната для отладки",
-        directions={"north": "room2", "south": "room3"},
+        directions={"север": "room2", "юг": "room3"},
         has_enemy=False,
         has_treasure=False
     )
@@ -115,7 +99,7 @@ def simple_dungeon():
         id="test_room",
         name="Тестовая комната",
         description="Тестовая комната для отладки",
-        directions={"east": "room2"},
+        directions={"восток": "room2"},
         has_enemy=False,
         has_treasure=False
     )

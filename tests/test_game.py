@@ -98,16 +98,16 @@ class TestRoom:
         """Тест создания комнаты"""
         assert sample_room.id == "test_room"
         assert sample_room.name == "Тестовая комната"
-        assert "north" in sample_room.directions
-        assert "south" in sample_room.directions
+        assert "север" in sample_room.directions
+        assert "юг" in sample_room.directions
         assert sample_room.visited == False
 
     def test_room_get_description(self, sample_room):
         """Тест получения описания комнаты"""
         description = sample_room.get_description()
         assert "Тестовая комната" in description
-        assert "north" in description.lower()
-        assert "south" in description.lower()
+        assert "север" in description.lower()
+        assert "юг" in description.lower()
 
     def test_room_with_enemy(self, sample_enemy):
         """Тест комнаты с врагом"""
@@ -138,23 +138,23 @@ class TestDungeon:
             id="room2",
             name="Комната 2",
             description="Вторая комната",
-            directions={"west": "test_room"},
+            directions={"запад": "test_room"},
             has_enemy=False,
             has_treasure=False
         )
         simple_dungeon.rooms["room2"] = room2
 
         # Обновляем направления в первой комнате
-        simple_dungeon.rooms["test_room"].directions = {"east": "room2"}
+        simple_dungeon.rooms["test_room"].directions = {"восток": "room2"}
 
-        success, message = simple_dungeon.move("east")
+        success, message = simple_dungeon.move("восток")
         assert success == True
         assert simple_dungeon.current_room_id == "room2"
         assert simple_dungeon.get_current_room().visited == True
 
     def test_dungeon_move_invalid(self, simple_dungeon):
         """Тест невалидного перемещения"""
-        success, message = simple_dungeon.move("north")
+        success, message = simple_dungeon.move("север")
         assert success == False
         assert "нельзя" in message.lower() or "не найдена" in message.lower()
 
@@ -288,12 +288,12 @@ class TestGameController:
             id="room2",
             name="Комната 2",
             description="Вторая комната",
-            directions={"west": "test_room"},
+            directions={"запад": "test_room"},
             has_enemy=False,
             has_treasure=False
         )
         simple_dungeon.rooms["room2"] = room2
-        simple_dungeon.rooms["test_room"].directions = {"east": "room2"}
+        simple_dungeon.rooms["test_room"].directions = {"восток": "room2"}
 
         controller = GameController(simple_dungeon, sample_player)
         result = controller.process_command("идти восток")

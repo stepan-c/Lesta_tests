@@ -1,4 +1,3 @@
-from typing import Optional
 from .dungeon import Dungeon
 from .player import Player
 from .combat import CombatSystem
@@ -54,8 +53,8 @@ class GameController:
     def move(self, direction: str) -> str:
         """Перемещение игрока"""
         direction_map = {
-            "север": "north", "юг": "south",
-            "восток": "east", "запад": "west"
+            "север": "север", "юг": "юг",
+            "восток": "восток", "запад": "запад"
         }
 
         if direction not in direction_map:

@@ -1,5 +1,5 @@
 import random
-from typing import Tuple, Optional
+from typing import Tuple
 from .player import Player
 from .dungeon import Enemy
 

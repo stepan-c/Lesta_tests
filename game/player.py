@@ -1,19 +1,13 @@
-from dataclasses import dataclass, field
-from typing import Optional
+from dataclasses import dataclass
 from .items import Weapon, Armor
+from .characters import Character
 
 
 @dataclass
-class Player:
+class Player(Character):
     """Класс игрока"""
-    name: str
-    health: int
-    max_health: int
-    attack: int
-    defense: int
-    weapon: Optional[Weapon] = None
-    armor: Optional[Armor] = None
-    inventory: dict = field(default_factory=dict)
+    max_health: int = 0
+
 
     def take_damage(self, damage: int) -> int:
         """Получить урон с учетом защиты"""
@@ -27,9 +21,6 @@ class Player:
         self.health = min(self.max_health, self.health + amount)
         return self.health - old_health
 
-    def is_alive(self) -> bool:
-        """Проверить, жив ли игрок"""
-        return self.health > 0
 
     def get_attack_power(self) -> int:
         """Получить силу атаки с оружием"""
