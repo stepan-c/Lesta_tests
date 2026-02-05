@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from .items import Weapon, Armor
 from .characters import Character
 
@@ -7,6 +7,13 @@ from .characters import Character
 class Player(Character):
     """Класс игрока"""
     max_health: int = 0
+    weapon: Weapon | None = None
+    armor: Armor | None = None
+    inventory: dict[str, object] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        if self.max_health == 0:
+            self.max_health = self.health
 
 
     def take_damage(self, damage: int) -> int:
